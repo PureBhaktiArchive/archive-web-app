@@ -55,6 +55,7 @@ description: Audio recording with all the details, including topics discussed
         {%- endfor %}
       </ul>
     {%- endif %}
+    <!-- Use renderFile partials because prettier-plugin-liquid no longer formats paired renderTemplate blocks correctly. -->
     <h4>Topics</h4>
     {% renderFile "src/_includes/partials/audio-topics.html", audio, "liquid,md" %}
     {% if audio.transcript != blank %}

@@ -5,6 +5,7 @@
 const { categorizeLanguages } = require('../languages');
 const { formatReducedPrecisionDate } = require('../reduced-precision-date');
 
+// Preview sets this to its Algolia record cap; when unset, do not truncate search topics.
 const ALGOLIA_RECORD_SIZE_MARGIN_BYTES = 500;
 const TOPICS_TRUNCATION_MARK = '…';
 
