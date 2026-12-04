@@ -59,6 +59,7 @@ jobs:
           DIRECTUS_URL: ${{ vars.DIRECTUS_URL }}
           DIRECTUS_STATIC_TOKEN: ${{ secrets.DIRECTUS_STATIC_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ALGOLIA_MAX_RECORD_SIZE_BYTES: ${{ vars.ALGOLIA_MAX_RECORD_SIZE_BYTES }}
 
       - run: npm i -g firebase-tools
 
