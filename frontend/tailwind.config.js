@@ -18,7 +18,7 @@ module.exports = {
         'xl-around': '0px 0px 25px 0px rgba(0,0,0,0.3)',
       },
       fontFamily: {
-        erasDemi: ['ITC Eras Demi'],
+        erasDemi: ['ITC Eras Demi', 'sans-serif'],
       },
     },
   },
