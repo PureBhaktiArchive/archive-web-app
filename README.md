@@ -68,7 +68,7 @@ To access a variable from the HTML template, add it to the `links.js` data file.
 
 ### Caveats
 
-On Windows, the `@11ty/eleventy-plugin-vite` package does not work properly. See [issue #22](https://github.com/11ty/eleventy-plugin-vite/issues/22) for detais. Pull requests have been sent, but not yet accepted. Therefore we use a patched version of this plugin from [our repository](https://github.com/PureBhaktiArchive/eleventy-plugin-vite/tree/patched) as of now.
+Windows development is not supported because the official `@11ty/eleventy-plugin-vite` package has Windows-specific issues (see [upstream issue #22](https://github.com/11ty/eleventy-plugin-vite/issues/22)). Use Linux or macOS for local development.
 
 # Continuous Integration and Deployment
 

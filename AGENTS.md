@@ -23,7 +23,7 @@ CI runs `lint` → `check-js-typing` → `build` → `test` → Prettier. The tw
 - `vite.config.js` is passed explicitly to the Eleventy Vite plugin in `eleventy.config.cjs`; Vite does not load it automatically.
 - Type checking uses separate configs: `jsconfig.json` for Node/CommonJS code (excludes `src/js/`) and `src/js/jsconfig.json` for browser modules (`vite/client` types). Run the package script to check both.
 - ESLint requires the `sri sri guru gaurangau jayatah` block header on source files. Prettier plugins must stay ordered: `@shopify/prettier-plugin-liquid` before `prettier-plugin-tailwindcss`.
-- `@11ty/eleventy-plugin-vite` is pinned to the patched `PureBhaktiArchive/eleventy-plugin-vite#patched` fork.
+- `@11ty/eleventy-plugin-vite` uses the official npm release `4.0.0`. Windows development is not supported.
 
 ## Deployment
 
