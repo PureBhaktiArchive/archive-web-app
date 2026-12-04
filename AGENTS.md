@@ -1,51 +1,32 @@
-# Archive Web App — Agent Guide
+# Archive Web App
 
-All frontend commands run from `frontend/`. The root is not a Node package.
+## Frontend commands
 
-## Commands (run in `frontend/`)
+The root is not a Node package; run frontend commands from `frontend/`. Use Node.js 18+ and `npm ci`.
 
-| Command | What |
+| Command | Purpose |
 |---|---|
-| `npm start` | Dev server (Eleventy + Vite HMR, incremental) |
-| `npm run build` | Static build → `frontend/dist/` |
+| `npm start` | Eleventy dev server with incremental builds and Vite HMR |
+| `npm run build` | Static build to `frontend/dist/` |
 | `npm run lint` | ESLint |
-| `npm run check-js-typing` | `tsc -p jsconfig.json && tsc -p src/js/jsconfig.json` |
-| `npm test` | Jest (only 2 test files) |
-| `npx prettier --check .` | Formatting check |
+| `npm run check-js-typing` | Type-check both JS projects |
+| `npm test` | Run Jest tests |
+| `npm test -- src/languages.test.js` | Run one test file |
+| `npx prettier --check .` | Check formatting |
 
-CI order: `npm ci` → `lint` → `check-js-typing` → `build` → `test` → `prettier --check`.
+CI runs `lint` → `check-js-typing` → `build` → `test` → Prettier. The two Jest files are `src/languages.test.js` and `src/reduced-precision-date.test.js`.
 
-## Env vars
+## Project-specific constraints
 
-- `.env.local` in `frontend/` (loaded by dotenv in eleventy config).
-- Expose to client JS: add to `vite.config.js` `define` block.
-- Expose to HTML templates: add to `src/_data/links.js`.
+- HTML templates use Liquid. The Eleventy input is `src/`; generated output is `dist/`.
+- Eleventy loads `frontend/.env.local` via `dotenv`. To expose a variable to browser JS, add it to `vite.config.js`'s `define`; for Liquid templates, add it to `src/_data/links.js`.
+- `vite.config.js` is passed explicitly to the Eleventy Vite plugin in `eleventy.config.cjs`; Vite does not load it automatically.
+- Type checking uses separate configs: `jsconfig.json` for Node/CommonJS code (excludes `src/js/`) and `src/js/jsconfig.json` for browser modules (`vite/client` types). Run the package script to check both.
+- ESLint requires the `sri sri guru gaurangau jayatah` block header on source files. Prettier plugins must stay ordered: `@shopify/prettier-plugin-liquid` before `prettier-plugin-tailwindcss`.
+- `@11ty/eleventy-plugin-vite` is pinned to the patched `PureBhaktiArchive/eleventy-plugin-vite#patched` fork.
 
-## Code style & quirks
+## Deployment
 
-- **Header required:** every source file starts with `/*! * sri sri guru gaurangau jayatah */` (ESLint rule). Note: `!` then space then `*`.
-- **Prettier plugin order:** `@shopify/prettier-plugin-liquid` then `prettier-plugin-tailwindcss`.
-- **`.npmrc` has `save-exact=true`** — exact version pinning.
-- **HTML files** are Liquid templates in this repo.
-- **Two JS environments with separate jsconfig files:**
-  - Root `jsconfig.json` — Node.js/CommonJS (Eleventy configs, tests). Excludes `src/js/`.
-  - `src/js/jsconfig.json` — browser/ES2022 modules (Alpine.js client code). Uses `types: ["vite/client"]`.
-- **Patched plugin:** `@11ty/eleventy-plugin-vite` from `PureBhaktiArchive/eleventy-plugin-vite#patched`.
-- **Vite config** passed explicitly via `eleventy.config.cjs`, not auto-loaded.
+Firebase Hosting serves `frontend/dist/`. The deployment workflow deploys `main` to production; PRs labeled `preview` deploy to a Firebase preview channel and update the Algolia audio index.
 
-## Tests
-
-Jest, only 2 files: `src/languages.test.js`, `src/reduced-precision-date.test.js`.
-
-## Deploy
-
-- Firebase Hosting, static site from `frontend/dist`.
-- `production` branch → production; `test` branch → test.
-- PRs with `preview` label → Firebase preview channel.
-- Algolia index updated during deploy (temp index swap).
-- `.firebaserc` is gitignored.
-
-## Directus CMS
-
-- SDK v14 (`@directus/sdk: "14.0.0"`). Schema types in `src/types.ts`.
-- `directus/snapshots/` — CMS schema snapshots.
+Directus schema snapshots are in `directus/snapshots/`.
