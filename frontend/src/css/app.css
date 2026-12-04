@@ -6,8 +6,8 @@
   @font-face {
     font-family: 'ITC Eras Demi';
     src:
-      url('../fonts/ITC Eras Demi.ttf') format('ttf'),
-      url('../fonts/ITC Eras Demi.woff2') format('woff2');
+      url('../fonts/ITC Eras Demi.woff2') format('woff2'),
+      url('../fonts/ITC Eras Demi.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
   }
